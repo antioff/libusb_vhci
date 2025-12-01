@@ -5,7 +5,7 @@
 Summary:        Userspace lbrary for usb-vhci kernel module
 Name:           libusb_vhci
 Version:        0.9
-Release:        alt1
+Release:        alt11
 Packager:	antioff <nobody@altlinux.org>
 License:        GPLv2
 URL:            https://github.com/voregnev/libusb_vhci.git
