@@ -64,5 +64,6 @@ echo "apt-get install kernel-modules-usb-vhci-std-def"
 %{_libdir}/libusb_vhci.a
 
 %changelog
+* Thu Dec 1 2025 antioff <nobody@altlinux.org> 0.9-alt11
 * Thu Jan 10 2023 antioff <nobody@altlinux.org> 0.9-alt1
 - Initial build.
