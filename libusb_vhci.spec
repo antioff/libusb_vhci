@@ -1,4 +1,4 @@
-#%def_disable static
+%def_disable static
 %define karch %ix86 x86_64 aarch64 ppc64le
 
 Summary:        Userspace lbrary for usb-vhci kernel module
