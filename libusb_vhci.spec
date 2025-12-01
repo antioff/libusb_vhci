@@ -1,4 +1,5 @@
-%def_disable static
+#%def_disable static
+%{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 %define karch %ix86 x86_64 aarch64 ppc64le
 
 Summary:        Userspace lbrary for usb-vhci kernel module
