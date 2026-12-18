@@ -8,8 +8,7 @@
 
 | Репозиторий | Что даёт |
 |---|---|
-| `usb-vhci` | `kernel-source-usb-vhci`: исходники модуля ядра (форк gear ALT) |
-| `kernel-modules-usb-vhci` | `kernel-modules-usb-vhci-<flavour>`: модуль под ядра p11 |
+| `usb-vhci` | форк gear ALT: `kernel-source-usb-vhci` (исходники модуля) и готовые модули `kernel-modules-usb-vhci-6.12`, `kernel-modules-usb-vhci-6.18` |
 | `libusb_vhci` (этот) | `libusb_vhci`, `libusb_vhci-devel` |
 | `usbhasp` | эмулятор ключей HASP, использует всё перечисленное |
 
