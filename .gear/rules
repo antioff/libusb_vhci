@@ -1,2 +1,9 @@
-tar.bz2: libusb_vhci base=libusb_vhci
-tar.bz2: linux name=linux
+# Правила gear для libusb_vhci (AfLinux).
+# Исходники библиотеки лежат в каталоге libusb_vhci/ как есть из upstream
+# (github.com/voregnev/libusb_vhci, коммит записан в spec, define gitcommit);
+# gear упаковывает их в libusb_vhci-<версия>.tar (Source0 в spec).
+# Каталог обновляет ./update-sources.sh.
+spec: libusb_vhci.spec
+tar: libusb_vhci name=libusb_vhci-@version@
+# наши патчи к upstream (Patch0.. в spec)
+copy: patches/*.patch

@@ -1,0 +1,41 @@
+diff -ru a/src/libusb_vhci.c b/src/libusb_vhci.c
+--- a/src/libusb_vhci.c	2026-12-18 18:39:46.692274759 +0300
++++ b/src/libusb_vhci.c	2026-12-18 18:46:32.137015224 +0300
+@@ -371,9 +371,9 @@
+ 	}
+ }
+ 
+-int32_t usb_vhci_from_errno(int errno, uint8_t iso_urb)
++int32_t usb_vhci_from_errno(int err, uint8_t iso_urb)
+ {
+-	switch(errno)
++	switch(err)
+ 	{
+ 	case 0:            return USB_VHCI_STATUS_SUCCESS;
+ 	case -EINPROGRESS: return USB_VHCI_STATUS_PENDING;
+@@ -401,8 +401,8 @@
+ 	return usb_vhci_to_errno(status, 0);
+ }
+ 
+-int32_t usb_vhci_from_iso_packets_errno(int errno)
++int32_t usb_vhci_from_iso_packets_errno(int err)
+ {
+-	return usb_vhci_from_errno(errno, 0);
++	return usb_vhci_from_errno(err, 0);
+ }
+ 
+diff -ru a/src/libusb_vhci.h b/src/libusb_vhci.h
+--- a/src/libusb_vhci.h	2026-12-18 18:39:46.692274759 +0300
++++ b/src/libusb_vhci.h	2026-12-18 18:46:32.136015215 +0300
+@@ -153,9 +153,9 @@
+ 
+ // for converting status codes
+ int usb_vhci_to_errno(int32_t status, uint8_t iso_urb) _LIB_USB_VHCI_NOTHROW;
+-int32_t usb_vhci_from_errno(int errno, uint8_t iso_urb) _LIB_USB_VHCI_NOTHROW;
++int32_t usb_vhci_from_errno(int err, uint8_t iso_urb) _LIB_USB_VHCI_NOTHROW;
+ int usb_vhci_to_iso_packets_errno(int32_t status) _LIB_USB_VHCI_NOTHROW;
+-int32_t usb_vhci_from_iso_packets_errno(int errno) _LIB_USB_VHCI_NOTHROW;
++int32_t usb_vhci_from_iso_packets_errno(int err) _LIB_USB_VHCI_NOTHROW;
+ 
+ #ifdef __cplusplus
+ } // extern "C"
