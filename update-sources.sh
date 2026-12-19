@@ -12,7 +12,7 @@
 #     там стало больше 0.9, ставит Version из configure.ac и Release alt1),
 #     добавляет запись в changelog;
 #  5) с ключом -c: gear-commit, gear-create-tag и сборка с выкладкой
-#     (~/claude-desktop/git/RPM/build-gear.sh).
+#     (~/aflinux/git/RPM/build-gear.sh).
 #
 # Запуск: ./update-sources.sh [-c]
 COMMIT=0

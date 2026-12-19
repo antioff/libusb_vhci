@@ -44,23 +44,23 @@
 ## Сборка и выкладка (одной командой)
 
 ```bash
-~/claude-desktop/git/RPM/build-gear.sh libusb_vhci
+~/aflinux/git/RPM/build-gear.sh libusb_vhci
 ```
 
 Скрипт собирает закоммиченное состояние в hasher `~/hasher_p11`, кладёт rpm
-в `~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-`~/claude-desktop/repo/srpm` (прежние версии удаляет), пересобирает индексы
+в `~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+`~/aflinux/repo/srpm` (прежние версии удаляет), пересобирает индексы
 и пушит ветки и теги на GitHub. Пробная сборка незакоммиченных правок:
 `COMMIT=1 build-gear.sh libusb_vhci`.
 
 То же вручную:
 
 ```bash
-cd ~/claude-desktop/git/RPM/libusb_vhci
+cd ~/aflinux/git/RPM/libusb_vhci
 gear --hasher -- hsh --apt-config=$HOME/apt/apt.conf.p11.x86_64 --no-sisyphus-check ~/hasher_p11
-cp ~/hasher_p11/repo/x86_64/RPMS.hasher/libusb_vhci-*0.9-alt*.rpm ~/claude-desktop/repo/x86_64/RPMS.aflinux/
-cp ~/hasher_p11/repo/SRPMS.hasher/libusb_vhci-*.src.rpm ~/claude-desktop/repo/srpm/
-genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
+cp ~/hasher_p11/repo/x86_64/RPMS.hasher/libusb_vhci-*0.9-alt*.rpm ~/aflinux/repo/x86_64/RPMS.aflinux/
+cp ~/hasher_p11/repo/SRPMS.hasher/libusb_vhci-*.src.rpm ~/aflinux/repo/srpm/
+genbasedir --bloat --topdir=$HOME/aflinux/repo x86_64 aflinux
 ```
 
 hasher один на все сборки (`~/hasher_p11`): если идёт другая сборка,
@@ -71,7 +71,7 @@ hasher один на все сборки (`~/hasher_p11`): если идёт д�
 ### A. Новый коммит upstream (скриптом)
 
 ```bash
-cd ~/claude-desktop/git/RPM/libusb_vhci
+cd ~/aflinux/git/RPM/libusb_vhci
 ./update-sources.sh      # проверить и обновить libusb_vhci/ и spec
 ./update-sources.sh -c   # то же + gear-commit, gear-create-tag, сборка и выкладка
 ```
@@ -85,7 +85,7 @@ cd ~/claude-desktop/git/RPM/libusb_vhci
 
 1. Скачать upstream и заменить каталог:
    ```bash
-   cd ~/claude-desktop/git/RPM/libusb_vhci
+   cd ~/aflinux/git/RPM/libusb_vhci
    T=$(mktemp -d); git clone https://github.com/voregnev/libusb_vhci $T/up
    git -C $T/up log -1 --format=%H          # новый коммит
    rm -rf $T/up/.git $T/up/.vscode
@@ -97,14 +97,14 @@ cd ~/claude-desktop/git/RPM/libusb_vhci
 3. В spec: `gitcommit`, `Release` (+1), запись в changelog:
    `add_changelog -e "- upstream voregnev <коммит>" libusb_vhci.spec`.
 4. `git add -A && gear-commit && gear-create-tag`
-5. `~/claude-desktop/git/RPM/build-gear.sh libusb_vhci`
+5. `~/aflinux/git/RPM/build-gear.sh libusb_vhci`
 6. Пересобрать `usbhasp`, если поменялся `libusb_vhci.h` (ABI).
 
 ### B. Правка только нашей части (spec, патчи)
 
 1. Поправить, `Release` +1, `add_changelog -e "- что сделано" libusb_vhci.spec`.
 2. `git add -A && gear-commit && gear-create-tag`
-3. `~/claude-desktop/git/RPM/build-gear.sh libusb_vhci`
+3. `~/aflinux/git/RPM/build-gear.sh libusb_vhci`
 
 ### C. Если тег поставлен ошибочно
 
@@ -137,4 +137,4 @@ gear-create-tag -f
 
 Репозиторий https://github.com/antioff/libusb_vhci (публичный: BSD-3-Clause),
 remote `github`. Пуш идёт сам в конце каждой `build-gear.sh libusb_vhci`;
-после коммита без сборки: `~/claude-desktop/git/RPM/push-github.sh libusb_vhci`.
+после коммита без сборки: `~/aflinux/git/RPM/push-github.sh libusb_vhci`.
