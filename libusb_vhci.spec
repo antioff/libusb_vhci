@@ -1,5 +1,5 @@
 # libusb_vhci.spec - userspace library for the usb-vhci kernel module,
-# packaged for ALT Linux p11 (AfLinux).
+# packaged for ALT Linux p11 (AltLinux).
 #
 # NOTE (ASCII header): rpmbuild in ALT checks the beginning of a spec file
 # and refuses it ("does not appear to be a specfile") when it contains

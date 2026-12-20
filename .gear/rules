@@ -1,4 +1,4 @@
-# Правила gear для libusb_vhci (AfLinux).
+# Правила gear для libusb_vhci (AltLinux).
 # Исходники библиотеки лежат в каталоге libusb_vhci/ как есть из upstream
 # (github.com/voregnev/libusb_vhci, коммит записан в spec, define gitcommit);
 # gear упаковывает их в libusb_vhci-<версия>.tar (Source0 в spec).

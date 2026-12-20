@@ -1,4 +1,4 @@
-# libusb_vhci: gear-репозиторий библиотеки для модуля ядра usb-vhci (ALT Linux p11, AfLinux)
+# libusb_vhci: gear-репозиторий библиотеки для модуля ядра usb-vhci (ALT Linux p11, AltLinux)
 
 Библиотека, через которую программа изображает USB-устройство на
 виртуальном USB-контроллере (модуль ядра `usb-vhci-iocifc`). Нужна
