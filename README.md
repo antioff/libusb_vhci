@@ -2,7 +2,8 @@
 
 Библиотека, через которую программа изображает USB-устройство на
 виртуальном USB-контроллере (модуль ядра `usb-vhci-iocifc`). Нужна
-эмулятору ключей HASP `usbhasp`.
+эмулятору ключей HASP `usbhasp-vhci` (ветка `vhci_version` репозитория
+`usbhasp`; основному пакету `usbhasp` она не нужна).
 
 Связанные репозитории рядом:
 
@@ -10,7 +11,7 @@
 |---|---|
 | `usb-vhci` | форк gear ALT: `kernel-source-usb-vhci` (исходники модуля) и готовые модули `kernel-modules-usb-vhci-6.12`, `kernel-modules-usb-vhci-6.18` |
 | `libusb_vhci` (этот) | `libusb_vhci`, `libusb_vhci-devel` |
-| `usbhasp` | эмулятор ключей HASP, использует всё перечисленное |
+| `usbhasp` | эмулятор ключей HASP; всё перечисленное использует `usbhasp-vhci` из ветки `vhci_version` |
 
 ## Что внутри
 
@@ -98,7 +99,7 @@ cd ~/aflinux/git/RPM/libusb_vhci
    `add_changelog -e "- upstream voregnev <коммит>" libusb_vhci.spec`.
 4. `git add -A && gear-commit && gear-create-tag`
 5. `~/aflinux/git/RPM/build-gear.sh libusb_vhci`
-6. Пересобрать `usbhasp`, если поменялся `libusb_vhci.h` (ABI).
+6. Пересобрать `usbhasp-vhci` (ветка `vhci_version` репозитория `usbhasp`), если поменялся `libusb_vhci.h` (ABI).
 
 ### B. Правка только нашей части (spec, патчи)
 
@@ -131,7 +132,7 @@ gear-create-tag -f
 ## Установка
 
 От root: `apt-get update && apt-get install libusb_vhci` (обычно ставится
-сама как зависимость `usbhasp`).
+сама как зависимость `usbhasp-vhci`).
 
 ## Зеркало на GitHub
 
