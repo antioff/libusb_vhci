@@ -13,6 +13,99 @@
 | `libusb_vhci` (этот) | `libusb_vhci`, `libusb_vhci-devel` |
 | `usbhasp` | эмулятор ключей HASP; всё перечисленное использует `usbhasp-vhci` из ветки `vhci_version` |
 
+## Описание программы
+
+### Что это и для чего
+
+`libusb_vhci` это библиотека на C и C++ для разработчиков. С ней обычная
+программа может изобразить USB-устройство: ядро видит виртуальный контроллер, а
+на запросы к устройству отвечает ваша программа. Так делают эмуляторы ключей и
+проверяют драйверы без настоящего устройства.
+
+Для новых проектов чаще удобнее USB/IP и штатный модуль `vhci-hcd`: сторонний
+модуль ядра тогда не нужен.
+
+### Установка
+
+От root:
+
+```bash
+apt-get update
+apt-get install libusb_vhci libusb_vhci-devel kernel-modules-usb-vhci-6.12
+```
+
+`-devel` нужен только для сборки своих программ. Модуль берут под своё ядро: 6.12
+или 6.18.
+
+### Настройка
+
+Загрузить модули (от root), появится устройство `/dev/usb-vhci`:
+
+```bash
+modprobe -a usb-vhci-hcd usb-vhci-iocifc
+```
+
+Программе нужен доступ к `/dev/usb-vhci`, обычно её запускают от root.
+
+### Как пользоваться
+
+| Функция | Что делает |
+|---|---|
+| `usb_vhci_open` | создать контроллер с нужным числом портов |
+| `usb_vhci_port_connect` | «вставить» устройство в порт |
+| `usb_vhci_fetch_work`, `usb_vhci_fetch_work_timeout` | ждать событие: запрос или смену состояния порта |
+| `usb_vhci_fetch_data` | получить данные запроса |
+| `usb_vhci_giveback` | вернуть ответ |
+| `usb_vhci_port_reset_done` | сообщить, что сброс порта выполнен |
+| `usb_vhci_port_disconnect` | «вынуть» устройство |
+| `usb_vhci_close` | удалить контроллер |
+
+Порты считаются с 1. Номер события смотрят в поле `type` структуры
+`usb_vhci_work`.
+
+### Примеры
+
+Создать контроллер с одним портом и показать его номер шины:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <libusb_vhci.h>
+
+int main(void) {
+    int32_t id, busnum;
+    char *bus_id;
+    int fd = usb_vhci_open(1, &id, &busnum, &bus_id);
+    if (fd < 0) { perror("usb_vhci_open"); return 1; }
+    printf("контроллер %s, шина USB %d\n", bus_id, busnum);
+    getchar();
+    usb_vhci_close(fd);
+    free(bus_id);
+    return 0;
+}
+```
+
+```bash
+gcc -o vhci-demo vhci-demo.c -lusb_vhci
+```
+
+Полные примеры устройства на C и C++: `libusb_vhci/examples` в этом
+репозитории (`virtual_device2.c`, `virtual_device.cpp`).
+
+### Быстрые команды
+
+```bash
+ls -l /dev/usb-vhci                       # загружен ли модуль
+lsmod | grep vhci                         # какие модули vhci работают
+rpm -ql libusb_vhci-devel                 # заголовки
+lsusb -t                                  # виден ли виртуальный контроллер
+```
+
+### Что проверено
+
+Функции и их параметры сверены с заголовком библиотеки. Пример из этого раздела
+не собирался.
+
 ## Что внутри
 
 | Путь | Что это |
